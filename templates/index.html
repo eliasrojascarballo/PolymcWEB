@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolyMC - Servidor de Minecraft</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            {% if server.icon %}
+                <img src="{{ server.icon }}" alt="Logo Servidor" class="server-icon">
+            {% endif %}
+            <h1>PolyMC</h1>
+            <p class="subtitle">Compatibilidad: {{ server.versiones }}</p>
+        </header>
+
+        <section class="ip-card">
+            <p>Únete usando la IP:</p>
+            <div class="ip-box" onclick="copiarIP()">
+                <span id="server-ip">{{ server.ip }}</span>
+                <button class="btn-copy">Copiar</button>
+            </div>
+            <small id="mensaje-copiado"></small>
+        </section>
+
+        <section class="status-card">
+            <h2>Estado del Servidor</h2>
+            {% if server.online %}
+                <div class="badge online">🟢 EN LÍNEA</div>
+                <div class="info">
+                    <p>Jugadores conectados:</p>
+                    <span class="player-count">{{ server.jugadores_online }} / {{ server.jugadores_max }}</span>
+                </div>
+            {% else %}
+                <div class="badge offline">🔴 FUERA DE LÍNEA</div>
+                <p class="info-offline">El servidor está en mantenimiento o apagado en este momento.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <script>
+        function copiarIP() {
+            const ip = document.getElementById('server-ip').innerText;
+            navigator.clipboard.writeText(ip);
+            
+            const mensaje = document.getElementById('mensaje-copiado');
+            mensaje.innerText = "¡IP copiada al portapapeles!";
+            setTimeout(() => { mensaje.innerText = ""; }, 3000);
+        }
+    </script>
+</body>
+</html>

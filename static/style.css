@@ -1,0 +1,108 @@
+body {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #1e1e1e;
+    border: 3px solid #333;
+    border-radius: 12px;
+    padding: 30px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.server-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    color: #55FF55; /* Verde clásico estilo Minecraft */
+    text-shadow: 2px 2px #000;
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.ip-card {
+    background-color: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.ip-box {
+    background-color: #111;
+    border: 2px dashed #55FF55;
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.btn-copy {
+    background-color: #55FF55;
+    border: none;
+    padding: 6px 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-copy:hover {
+    background-color: #33cc33;
+}
+
+#mensaje-copiado {
+    color: #55FF55;
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 5px;
+}
+
+.status-card {
+    border-top: 1px solid #333;
+    padding-top: 15px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.badge.online {
+    background-color: rgba(85, 255, 85, 0.2);
+    color: #55FF55;
+}
+
+.badge.offline {
+    background-color: rgba(255, 85, 85, 0.2);
+    color: #FF5555;
+}
+
+.player-count {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
